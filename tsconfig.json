@@ -25,5 +25,12 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules"]
+  "exclude": [
+    "node_modules",
+    "work",
+    "worker",
+    "db",
+    "examples",
+    "build"
+  ]
 }
