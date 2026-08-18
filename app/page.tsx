@@ -86,14 +86,40 @@ function ScratchHeart() {
     const context = canvas.getContext("2d");
     if (!context) return;
     context.scale(ratio, ratio);
-    const gradient = context.createLinearGradient(0, 0, box.width, box.height);
-    gradient.addColorStop(0, "#d9b46c");
-    gradient.addColorStop(.5, "#f1dca8");
-    gradient.addColorStop(1, "#bd8e45");
+    const gradient = context.createRadialGradient(box.width * .42, box.height * .3, 12, box.width * .5, box.height * .5, box.width * .72);
+    gradient.addColorStop(0, "#f8e8bd");
+    gradient.addColorStop(.38, "#dfbd78");
+    gradient.addColorStop(.72, "#c89b55");
+    gradient.addColorStop(1, "#a97839");
     context.fillStyle = gradient;
     context.fillRect(0, 0, box.width, box.height);
-    context.fillStyle = "rgba(255,255,255,.22)";
-    for (let x = -box.height; x < box.width; x += 18) context.fillRect(x, 0, 2, box.height);
+
+    // A soft floral-brocade scratch surface instead of mechanical stripes.
+    context.fillStyle = "rgba(255,248,218,.34)";
+    for (let y = 22; y < box.height; y += 34) {
+      for (let x = 18 + ((y / 34) % 2) * 17; x < box.width; x += 34) {
+        context.save();
+        context.translate(x, y);
+        for (let petal = 0; petal < 4; petal += 1) {
+          context.rotate(Math.PI / 2);
+          context.beginPath();
+          context.ellipse(0, 5, 2.4, 5.8, 0, 0, Math.PI * 2);
+          context.fill();
+        }
+        context.beginPath();
+        context.arc(0, 0, 1.7, 0, Math.PI * 2);
+        context.fill();
+        context.restore();
+      }
+    }
+    context.fillStyle = "rgba(255,255,245,.48)";
+    for (let i = 0; i < 90; i += 1) {
+      const x = (i * 73) % box.width;
+      const y = (i * 47) % box.height;
+      context.beginPath();
+      context.arc(x, y, i % 4 === 0 ? 1.2 : .65, 0, Math.PI * 2);
+      context.fill();
+    }
     context.fillStyle = "#75553d";
     context.font = "600 12px Arial";
     context.textAlign = "center";
