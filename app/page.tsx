@@ -255,6 +255,12 @@ export default function Home() {
         <div className="gate-panel gate-left" />
         <div className="gate-panel gate-right" />
         <div className="gate-content">
+          <div className="gate-inscription" aria-label="Bismillah ir-Rahman ir-Raheem. Fi dunya wal akhirah. In this world and in the Hereafter.">
+            <p className="gate-bismillah" lang="ar" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+            <span className="gate-ornament" aria-hidden="true" />
+            <p className="gate-arabic" lang="ar" dir="rtl">فِي الدُّنْيَا وَالْآخِرَةِ</p>
+            <p className="gate-translation">In this world and in the Hereafter</p>
+          </div>
           <span className="tiny-caps">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</span>
           <div className="gate-monogram">A <i>✦</i> K</div>
           <p>{t.invitation}</p>
