@@ -211,7 +211,9 @@ export default function Home() {
     if (melodyTimerRef.current !== null) return;
 
     const harmonies = [[261.63, 329.63, 392], [220, 277.18, 329.63], [246.94, 311.13, 369.99], [196, 261.63, 329.63]];
+    const melody = [523.25, 587.33, 659.25, 587.33, 493.88, 523.25, 440, 493.88, 523.25, 659.25, 587.33, 523.25, 493.88, 440, 392, 440];
     let harmony = 0;
+    let note = 0;
     const playHarmony = () => {
       const now = context.currentTime;
       harmonies[harmony % harmonies.length].forEach((frequency, index) => {
@@ -220,16 +222,43 @@ export default function Home() {
         oscillator.type = index === 1 ? "triangle" : "sine";
         oscillator.frequency.value = frequency;
         gain.gain.setValueAtTime(.0001, now);
-        gain.gain.exponentialRampToValueAtTime(index === 0 ? .035 : .022, now + 1.2);
-        gain.gain.exponentialRampToValueAtTime(.0001, now + 4.8);
+        gain.gain.exponentialRampToValueAtTime(index === 0 ? .052 : .032, now + 1.1);
+        gain.gain.setValueAtTime(index === 0 ? .052 : .032, now + 4.9);
+        gain.gain.exponentialRampToValueAtTime(.0001, now + 6.2);
         oscillator.connect(gain).connect(context.destination);
         oscillator.start(now + index * .08);
-        oscillator.stop(now + 5);
+        oscillator.stop(now + 6.3);
       });
       harmony += 1;
     };
+    const playNote = () => {
+      const now = context.currentTime;
+      const oscillator = context.createOscillator();
+      const shimmer = context.createOscillator();
+      const gain = context.createGain();
+      const shimmerGain = context.createGain();
+      oscillator.type = "sine";
+      shimmer.type = "triangle";
+      oscillator.frequency.value = melody[note % melody.length];
+      shimmer.frequency.value = melody[note % melody.length] * 2;
+      gain.gain.setValueAtTime(.0001, now);
+      gain.gain.exponentialRampToValueAtTime(.065, now + .08);
+      gain.gain.exponentialRampToValueAtTime(.0001, now + 1.55);
+      shimmerGain.gain.setValueAtTime(.0001, now);
+      shimmerGain.gain.exponentialRampToValueAtTime(.012, now + .05);
+      shimmerGain.gain.exponentialRampToValueAtTime(.0001, now + .8);
+      oscillator.connect(gain).connect(context.destination);
+      shimmer.connect(shimmerGain).connect(context.destination);
+      oscillator.start(now);
+      shimmer.start(now);
+      oscillator.stop(now + 1.6);
+      shimmer.stop(now + .85);
+      note += 1;
+      if (note % 4 === 0) playHarmony();
+    };
     playHarmony();
-    melodyTimerRef.current = window.setInterval(playHarmony, 4600);
+    playNote();
+    melodyTimerRef.current = window.setInterval(playNote, 1150);
   };
 
   const stopMelody = async () => {
