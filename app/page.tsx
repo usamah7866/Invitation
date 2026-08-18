@@ -7,13 +7,13 @@ const EVENT_DATE = new Date("2026-09-04T16:00:00+05:00");
 const copy = {
   en: {
     open: "Tap to open",
-    invitation: "Together with their families",
-    nikkah: "invite you to celebrate their Nikkah",
+    invitation: "We, Ammar Khan and Khaula Habib,",
+    nikkah: "joyfully invite you to celebrate our Nikkah",
     scroll: "Scroll to begin",
     blessing: "And He placed between you affection and mercy",
     blessingRef: "Surah Ar-Rum · 30:21",
     event: "The Nikkah",
-    eventText: "A sacred promise, witnessed by family and wrapped in the warmth of Lahore.",
+    eventText: "We would be honoured to have you witness our sacred promise and celebrate this beautiful beginning with us.",
     date: "Friday · 4 September 2026",
     venue: "DESOM Club · Crystal Hall",
     address: "Enter from Gate 1 · Lahore, Pakistan",
@@ -262,8 +262,7 @@ export default function Home() {
 
       <section className="scratch-section section-pad">
         <div className="reveal section-heading">
-          <span className="eyebrow">Save our date</span>
-          <h2>A little surprise</h2>
+          <h2>Scratch to reveal the date</h2>
         </div>
         <div className="reveal"><ScratchHeart /></div>
       </section>
@@ -305,6 +304,7 @@ export default function Home() {
             <p>Guest Arrival <strong>3:30 PM</strong></p><p>Nikkah <strong>4:00 PM</strong></p><p>Mulaqat &amp; Mubarakbad <strong>5:00 PM</strong></p><p>Dinner <strong>7:00 PM</strong></p><p>Khuda Hafiz <strong>8:30 PM</strong></p>
           </div>
           <div className="venue-block">
+            <div className="venue-photo" role="img" aria-label="Entrance of DESOM Club Lahore" />
             <small>{t.venue}</small>
             <p>{t.address}</p>
           </div>
@@ -327,7 +327,7 @@ export default function Home() {
       <section className="timeline-section section-pad">
         <div className="reveal section-heading light"><span className="eyebrow">{t.program}</span><h2>One beautiful evening</h2></div>
         <div className="timeline">
-          {[["03:30", "PM", "Guest Arrival", "Welcome drinks & warm greetings"], ["04:00", "PM", "Nikkah Ceremony", "Ijab-o-Qubool and duas"], ["05:00", "PM", "Mulaqat & Mubarakbad", "Family gathering, congratulations & meet-and-greet"], ["07:00", "PM", "Dinner", "A Lahori feast at Crystal Hall"], ["08:30", "PM", "Khuda Hafiz", "The evening gently concludes"]].map((item, index) => (
+          {[["03:30", "PM", "Guest Arrival", "Welcome drinks & warm greetings"], ["04:00", "PM", "Nikkah Ceremony", "Ijab-o-Qubool and duas"], ["05:00", "PM", "Mulaqat & Mubarakbad", "Family gathering, congratulations & meet-and-greet"], ["07:00", "PM", "Buffet Dinner", "Dawat Section, DESOM Club"], ["08:30", "PM", "Khuda Hafiz", "The evening gently concludes"]].map((item, index) => (
             <article className="reveal timeline-item" key={item[2]} style={{ transitionDelay: `${index * 90}ms` }}>
               <div className="time"><strong>{item[0]}</strong><span>{item[1]}</span></div><i />
               <div><h3>{item[2]}</h3><p>{item[3]}</p></div>
