@@ -229,6 +229,16 @@ export default function Home() {
         <div className="scroll-cue"><span />{t.scroll}</div>
       </section>
 
+      <section className="chapter-section chapter-welcome">
+        <div className="reveal chapter-card">
+          <span className="chapter-number">01</span>
+          <p className="eyebrow">A new chapter</p>
+          <h2>New home.<br />New beginnings.</h2>
+          <p>One beautiful invitation to witness a promise made with faith, family, and love.</p>
+          <span className="chapter-flourish">❦</span>
+        </div>
+      </section>
+
       <section className="verse section-pad">
         <div className="reveal verse-frame">
           <span className="ornament">❦</span>
@@ -255,6 +265,15 @@ export default function Home() {
           {Object.entries(countdown).map(([label, value]) => (
             <div key={label}><strong>{String(value).padStart(2, "0")}</strong><span>{label}</span></div>
           ))}
+        </div>
+      </section>
+
+      <section className="scenic-chapter">
+        <div className="scenic-arch reveal">
+          <p className="eyebrow">Two hearts · One promise</p>
+          <h2>Our forever<br />begins with<br /><em>Qubool Hai</em></h2>
+          <div className="scenic-divider" />
+          <p>In the city of gardens, under the prayers of those we love.</p>
         </div>
       </section>
 
@@ -335,6 +354,16 @@ export default function Home() {
             </form>
           )}
           <button className="whatsapp-button" onClick={shareWhatsApp}>◉ {t.share}</button>
+        </div>
+      </section>
+
+      <section className="closing-chapter">
+        <div className="reveal closing-inner">
+          <span className="ornament">❦</span>
+          <p className="eyebrow">Counting down to forever</p>
+          <h2>Ammar <em>&amp;</em> Khaula</h2>
+          <p>4 September 2026 · Crystal Hall · DESOM Club</p>
+          <a href="https://maps.app.goo.gl/uTwPg4WyR5AWB7UGA?g_st=ic" target="_blank" rel="noreferrer">Open venue directions</a>
         </div>
       </section>
 
