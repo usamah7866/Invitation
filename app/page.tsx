@@ -292,6 +292,10 @@ export default function Home() {
           <p className="eyebrow">The sacred celebration</p>
           <h2>{t.event}</h2>
           <p className="event-intro">{t.eventText}</p>
+          <div className="parents-blessing">
+            <p>With the loving blessings of our parents</p>
+            <div><span><small>Ammar, son of</small><strong>Mr. Muhammad Faheem</strong></span><i /><span><small>Khaula, daughter of</small><strong>Mr. Muhammad Habib</strong></span></div>
+          </div>
           <p className="family-line">Mr. Muhammad Habib, father of the bride, together with the families, requests the honour of your presence.</p>
           <div className="event-details">
             <p>{t.date}</p>
