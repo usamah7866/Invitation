@@ -142,6 +142,10 @@ export default function Home() {
   const t = copy[language];
 
   useEffect(() => {
+    if (audioRef.current) audioRef.current.volume = 0.28;
+  }, []);
+
+  useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add("visible")),
       { threshold: 0.14 },
@@ -164,7 +168,10 @@ export default function Home() {
   const toggleMusic = async () => {
     if (!audioRef.current) return;
     if (musicOn) audioRef.current.pause();
-    else await audioRef.current.play();
+    else {
+      audioRef.current.volume = 0.28;
+      await audioRef.current.play();
+    }
     setMusicOn(!musicOn);
   };
 
@@ -174,6 +181,7 @@ export default function Home() {
     window.setTimeout(() => setIntroPlaying(false), 9000);
     document.body.classList.add("invitation-open");
     try {
+      if (audioRef.current) audioRef.current.volume = 0.28;
       await audioRef.current?.play();
       setMusicOn(true);
     } catch {
