@@ -86,44 +86,49 @@ function ScratchHeart() {
     const context = canvas.getContext("2d");
     if (!context) return;
     context.scale(ratio, ratio);
-    const gradient = context.createRadialGradient(box.width * .42, box.height * .3, 12, box.width * .5, box.height * .5, box.width * .72);
-    gradient.addColorStop(0, "#f8e8bd");
-    gradient.addColorStop(.38, "#dfbd78");
-    gradient.addColorStop(.72, "#c89b55");
-    gradient.addColorStop(1, "#a97839");
+    const gradient = context.createRadialGradient(box.width * .38, box.height * .24, 8, box.width * .54, box.height * .56, box.width * .76);
+    gradient.addColorStop(0, "#fff7dc");
+    gradient.addColorStop(.32, "#ead09a");
+    gradient.addColorStop(.7, "#cfa867");
+    gradient.addColorStop(1, "#a97943");
     context.fillStyle = gradient;
     context.fillRect(0, 0, box.width, box.height);
 
-    // A soft floral-brocade scratch surface instead of mechanical stripes.
-    context.fillStyle = "rgba(255,248,218,.34)";
-    for (let y = 22; y < box.height; y += 34) {
-      for (let x = 18 + ((y / 34) % 2) * 17; x < box.width; x += 34) {
-        context.save();
-        context.translate(x, y);
-        for (let petal = 0; petal < 4; petal += 1) {
-          context.rotate(Math.PI / 2);
-          context.beginPath();
-          context.ellipse(0, 5, 2.4, 5.8, 0, 0, Math.PI * 2);
-          context.fill();
-        }
-        context.beginPath();
-        context.arc(0, 0, 1.7, 0, Math.PI * 2);
-        context.fill();
-        context.restore();
-      }
-    }
-    context.fillStyle = "rgba(255,255,245,.48)";
-    for (let i = 0; i < 90; i += 1) {
-      const x = (i * 73) % box.width;
-      const y = (i * 47) % box.height;
+    context.fillStyle = "rgba(255,255,242,.38)";
+    for (let i = 0; i < 155; i += 1) {
+      const x = (i * 83 + 19) % box.width;
+      const y = (i * 53 + 11) % box.height;
       context.beginPath();
-      context.arc(x, y, i % 4 === 0 ? 1.2 : .65, 0, Math.PI * 2);
+      context.arc(x, y, i % 7 === 0 ? 1.15 : .52, 0, Math.PI * 2);
       context.fill();
     }
-    context.fillStyle = "#75553d";
-    context.font = "600 12px Arial";
+    context.strokeStyle = "rgba(116,76,44,.34)";
+    context.fillStyle = "rgba(255,246,214,.48)";
+    context.lineWidth = 1;
+    [-1, 1].forEach((side) => {
+      context.beginPath();
+      context.arc(box.width / 2, box.height * .52, box.width * .25, side < 0 ? 1.9 : -.75, side < 0 ? 4.35 : .95);
+      context.stroke();
+      for (let i = 0; i < 7; i += 1) {
+        const angle = (side < 0 ? 2.05 : -.62) + i * .3;
+        const x = box.width / 2 + Math.cos(angle) * box.width * .25;
+        const y = box.height * .52 + Math.sin(angle) * box.width * .25;
+        context.save();
+        context.translate(x, y);
+        context.rotate(angle + (side < 0 ? -.55 : .55));
+        context.beginPath();
+        context.ellipse(0, 0, 4, 10, 0, 0, Math.PI * 2);
+        context.fill();
+        context.stroke();
+        context.restore();
+      }
+    });
+    context.fillStyle = "#765339";
+    context.font = "italic 18px Georgia";
     context.textAlign = "center";
-    context.fillText("SCRATCH TO REVEAL", box.width / 2, box.height / 2 + 5);
+    context.fillText("Gently scratch", box.width / 2, box.height / 2 - 6);
+    context.font = "600 9px Arial";
+    context.fillText("TO REVEAL OUR DATE", box.width / 2, box.height / 2 + 15);
   }, []);
 
   const scratch = (event: React.PointerEvent<HTMLCanvasElement>) => {
@@ -143,16 +148,21 @@ function ScratchHeart() {
   };
 
   return (
-    <div className={`scratch-heart ${revealed ? "date-revealed" : ""}`}>
-      <div className="heart-date"><strong>04</strong><span>SEPTEMBER<br />2026</span></div>
-      <canvas
-        ref={canvasRef}
-        aria-label="Scratch to reveal the Nikkah date"
-        onPointerDown={(event) => { drawing.current = true; event.currentTarget.setPointerCapture(event.pointerId); scratch(event); }}
-        onPointerMove={scratch}
-        onPointerUp={() => { drawing.current = false; }}
-        onPointerCancel={() => { drawing.current = false; }}
-      />
+    <div className={`scratch-experience ${revealed ? "date-revealed" : ""}`}>
+      <div className="scratch-card">
+        <div className="scratch-heart">
+          <div className="heart-date"><small>Our Nikkah</small><strong>04</strong><span>September</span><em>2026</em></div>
+          <canvas
+            ref={canvasRef}
+            aria-label="Scratch to reveal the Nikkah date"
+            onPointerDown={(event) => { drawing.current = true; event.currentTarget.setPointerCapture(event.pointerId); scratch(event); }}
+            onPointerMove={scratch}
+            onPointerUp={() => { drawing.current = false; }}
+            onPointerCancel={() => { drawing.current = false; }}
+          />
+        </div>
+        <p className="scratch-hint"><span />{revealed ? "Save the date" : "Gently scratch the heart"}<span /></p>
+      </div>
     </div>
   );
 }
@@ -229,7 +239,9 @@ export default function Home() {
 
   return (
     <main className={language === "ur" ? "urdu" : ""} dir={language === "ur" ? "rtl" : "ltr"}>
-      <audio ref={audioRef} src="/nikkah-ambient.m4a" loop preload="auto" />
+      <audio ref={audioRef} loop preload="auto" playsInline>
+        <source src="/nikkah-ambient.m4a" type="audio/mp4" />
+      </audio>
 
       {introPlaying && (
         <div className="cinematic-intro" aria-label="A cinematic welcome to the Nikkah invitation">
