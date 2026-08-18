@@ -127,7 +127,6 @@ function ScratchHeart() {
         onPointerUp={() => { drawing.current = false; }}
         onPointerCancel={() => { drawing.current = false; }}
       />
-      <button onClick={() => setRevealed(true)}>Reveal date</button>
     </div>
   );
 }
@@ -233,9 +232,8 @@ export default function Home() {
         <div className="hero-shade" />
         <div className="hero-content">
           <p className="eyebrow">{t.invitation}</p>
-          <h1><span>Ammar Khan</span><em>&amp;</em><span>Khaula Habib</span></h1>
+          <h1><span>Ammar Khan<small>Energy Professional</small></span><em>&amp;</em><span>Khaula Habib<small>Doctor of Dietetics &amp; Nutrition</small></span></h1>
           <p className="hero-sub">{t.nikkah}</p>
-          <div className="credentials"><span>Ammar Khan<small>Energy Professional</small></span><i /><span>Dr. Khaula Habib<small>Doctor of Dietetics &amp; Nutrition</small></span></div>
           <div className="hero-date">Nikkah · Lahore</div>
         </div>
         <div className="scroll-cue"><span />{t.scroll}</div>
