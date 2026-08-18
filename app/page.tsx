@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 
-const EVENT_DATE = new Date("2026-09-04T18:30:00+05:00");
+const EVENT_DATE = new Date("2026-09-04T16:00:00+05:00");
 
 const copy = {
   en: {
@@ -134,6 +134,7 @@ function ScratchHeart() {
 
 export default function Home() {
   const [opened, setOpened] = useState(false);
+  const [introPlaying, setIntroPlaying] = useState(false);
   const [language, setLanguage] = useState<"en" | "ur">("en");
   const [musicOn, setMusicOn] = useState(false);
   const [rsvpSent, setRsvpSent] = useState(false);
@@ -154,7 +155,7 @@ export default function Home() {
     const params = new URLSearchParams({
       action: "TEMPLATE",
       text: "Ammar & Khaula's Nikkah",
-      dates: "20260904T133000Z/20260904T173000Z",
+      dates: "20260904T110000Z/20260904T153000Z",
       details: "Join Ammar Khan and Khaula Habib as they celebrate their Nikkah.",
       location: "DESOM Club, Crystal Hall, enter from Gate 1, Lahore, Pakistan",
     });
@@ -170,6 +171,8 @@ export default function Home() {
 
   const openInvitation = async () => {
     setOpened(true);
+    setIntroPlaying(true);
+    window.setTimeout(() => setIntroPlaying(false), 9000);
     document.body.classList.add("invitation-open");
     try {
       await audioRef.current?.play();
@@ -194,6 +197,14 @@ export default function Home() {
   return (
     <main className={language === "ur" ? "urdu" : ""} dir={language === "ur" ? "rtl" : "ltr"}>
       <audio ref={audioRef} src="/nikkah-ambient.m4a" loop preload="auto" />
+
+      {introPlaying && (
+        <div className="cinematic-intro" aria-label="A cinematic welcome to the Nikkah invitation">
+          <div className="cinematic-shot cinematic-lahore"><div><small>Old Lahore</small><p>Where a new chapter begins</p></div></div>
+          <div className="cinematic-shot cinematic-details"><div><small>Blush &amp; ivory</small><p>Two hearts. One sacred promise.</p></div></div>
+          <div className="cinematic-shot cinematic-finale"><div><small>4 September 2026</small><p>Ammar Khan <em>&amp;</em> Khaula Habib</p></div></div>
+        </div>
+      )}
 
       <div className={`invitation-gate ${opened ? "is-open" : ""}`} aria-hidden={opened}>
         <div className="gate-panel gate-left" />
@@ -222,8 +233,9 @@ export default function Home() {
         <div className="hero-shade" />
         <div className="hero-content">
           <p className="eyebrow">{t.invitation}</p>
-          <h1><span>Ammar</span><em>&amp;</em><span>Khaula</span></h1>
+          <h1><span>Ammar Khan</span><em>&amp;</em><span>Khaula Habib</span></h1>
           <p className="hero-sub">{t.nikkah}</p>
+          <div className="credentials"><span>Ammar Khan<small>Energy Professional</small></span><i /><span>Dr. Khaula Habib<small>Doctor of Dietetics &amp; Nutrition</small></span></div>
           <div className="hero-date">Nikkah · Lahore</div>
         </div>
         <div className="scroll-cue"><span />{t.scroll}</div>
@@ -289,6 +301,9 @@ export default function Home() {
             <p>Nikkah · 6:30 PM</p>
             <p>Dinner · 8:00 PM</p>
           </div>
+          <div className="agenda-summary">
+            <p>Guest Arrival <strong>3:30 PM</strong></p><p>Nikkah <strong>4:00 PM</strong></p><p>Mulaqat &amp; Mubarakbad <strong>5:00 PM</strong></p><p>Dinner <strong>7:00 PM</strong></p><p>Khuda Hafiz <strong>8:30 PM</strong></p>
+          </div>
           <div className="venue-block">
             <small>{t.venue}</small>
             <p>{t.address}</p>
@@ -312,7 +327,7 @@ export default function Home() {
       <section className="timeline-section section-pad">
         <div className="reveal section-heading light"><span className="eyebrow">{t.program}</span><h2>One beautiful evening</h2></div>
         <div className="timeline">
-          {[["06:00", "PM", "Guests arrive", "Rose sherbet & warm welcomes"], ["06:30", "PM", "Nikkah ceremony", "The sacred ijab-o-qubool"], ["07:15", "PM", "Duas & portraits", "Blessings with our families"], ["08:00", "PM", "Dinner", "A Lahori feast under the lights"]].map((item, index) => (
+          {[["03:30", "PM", "Guest Arrival", "Welcome drinks & warm greetings"], ["04:00", "PM", "Nikkah Ceremony", "Ijab-o-Qubool and duas"], ["05:00", "PM", "Mulaqat & Mubarakbad", "Family gathering, congratulations & meet-and-greet"], ["07:00", "PM", "Dinner", "A Lahori feast at Crystal Hall"], ["08:30", "PM", "Khuda Hafiz", "The evening gently concludes"]].map((item, index) => (
             <article className="reveal timeline-item" key={item[2]} style={{ transitionDelay: `${index * 90}ms` }}>
               <div className="time"><strong>{item[0]}</strong><span>{item[1]}</span></div><i />
               <div><h3>{item[2]}</h3><p>{item[3]}</p></div>
