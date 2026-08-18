@@ -6,7 +6,7 @@ const EVENT_DATE = new Date("2026-09-04T18:30:00+05:00");
 
 const copy = {
   en: {
-    open: "Open the invitation",
+    open: "Tap to open",
     invitation: "Together with their families",
     nikkah: "invite you to celebrate their Nikkah",
     scroll: "Scroll to begin",
@@ -15,8 +15,8 @@ const copy = {
     event: "The Nikkah",
     eventText: "A sacred promise, witnessed by family and wrapped in the warmth of Lahore.",
     date: "Friday · 4 September 2026",
-    venue: "Noor Mahal Courtyard",
-    address: "Gulberg III · Lahore, Pakistan",
+    venue: "DESOM Club · Crystal Hall",
+    address: "Enter from Gate 1 · Lahore, Pakistan",
     directions: "Open directions",
     calendar: "Add to calendar",
     attire: "A note on attire",
@@ -30,7 +30,7 @@ const copy = {
     share: "Share on WhatsApp",
   },
   ur: {
-    open: "دعوت نامہ کھولیں",
+    open: "کھولنے کے لیے چھوئیں",
     invitation: "اپنے اہلِ خانہ کے ہمراہ",
     nikkah: "آپ کو اپنی تقریبِ نکاح میں مدعو کرتے ہیں",
     scroll: "آغاز کے لیے نیچے جائیں",
@@ -39,8 +39,8 @@ const copy = {
     event: "تقریبِ نکاح",
     eventText: "ایک مقدس عہد، اپنوں کی گواہی اور لاہور کی گرمجوشی کے ساتھ۔",
     date: "جمعہ · ۴ ستمبر ۲۰۲۶",
-    venue: "نور محل صحن",
-    address: "گلبرگ ۳ · لاہور، پاکستان",
+    venue: "ڈیسم کلب · کرسٹل ہال",
+    address: "گیٹ نمبر ۱ سے داخل ہوں · لاہور",
     directions: "راستہ دیکھیں",
     calendar: "کیلنڈر میں شامل کریں",
     attire: "لباس کی مناسبت",
@@ -70,6 +70,68 @@ function useCountdown() {
   };
 }
 
+function ScratchHeart() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [revealed, setRevealed] = useState(false);
+  const strokes = useRef(0);
+  const drawing = useRef(false);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const box = canvas.getBoundingClientRect();
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = box.width * ratio;
+    canvas.height = box.height * ratio;
+    const context = canvas.getContext("2d");
+    if (!context) return;
+    context.scale(ratio, ratio);
+    const gradient = context.createLinearGradient(0, 0, box.width, box.height);
+    gradient.addColorStop(0, "#d9b46c");
+    gradient.addColorStop(.5, "#f1dca8");
+    gradient.addColorStop(1, "#bd8e45");
+    context.fillStyle = gradient;
+    context.fillRect(0, 0, box.width, box.height);
+    context.fillStyle = "rgba(255,255,255,.22)";
+    for (let x = -box.height; x < box.width; x += 18) context.fillRect(x, 0, 2, box.height);
+    context.fillStyle = "#75553d";
+    context.font = "600 12px Arial";
+    context.textAlign = "center";
+    context.fillText("SCRATCH TO REVEAL", box.width / 2, box.height / 2 + 5);
+  }, []);
+
+  const scratch = (event: React.PointerEvent<HTMLCanvasElement>) => {
+    if (!drawing.current || revealed) return;
+    const canvas = canvasRef.current;
+    const context = canvas?.getContext("2d");
+    if (!canvas || !context) return;
+    const rect = canvas.getBoundingClientRect();
+    context.save();
+    context.globalCompositeOperation = "destination-out";
+    context.beginPath();
+    context.arc(event.clientX - rect.left, event.clientY - rect.top, 25, 0, Math.PI * 2);
+    context.fill();
+    context.restore();
+    strokes.current += 1;
+    if (strokes.current > 28) setRevealed(true);
+  };
+
+  return (
+    <div className={`scratch-heart ${revealed ? "date-revealed" : ""}`}>
+      <div className="heart-date"><strong>04</strong><span>SEPTEMBER<br />2026</span></div>
+      <canvas
+        ref={canvasRef}
+        aria-label="Scratch to reveal the Nikkah date"
+        onPointerDown={(event) => { drawing.current = true; event.currentTarget.setPointerCapture(event.pointerId); scratch(event); }}
+        onPointerMove={scratch}
+        onPointerUp={() => { drawing.current = false; }}
+        onPointerCancel={() => { drawing.current = false; }}
+      />
+      <button onClick={() => setRevealed(true)}>Reveal date</button>
+    </div>
+  );
+}
+
 export default function Home() {
   const [opened, setOpened] = useState(false);
   const [language, setLanguage] = useState<"en" | "ur">("en");
@@ -94,7 +156,7 @@ export default function Home() {
       text: "Ammar & Khaula's Nikkah",
       dates: "20260904T133000Z/20260904T173000Z",
       details: "Join Ammar Khan and Khaula Habib as they celebrate their Nikkah.",
-      location: "Noor Mahal Courtyard, Gulberg III, Lahore, Pakistan",
+      location: "DESOM Club, Crystal Hall, enter from Gate 1, Lahore, Pakistan",
     });
     return `https://calendar.google.com/calendar/render?${params}`;
   }, []);
@@ -162,7 +224,7 @@ export default function Home() {
           <p className="eyebrow">{t.invitation}</p>
           <h1><span>Ammar</span><em>&amp;</em><span>Khaula</span></h1>
           <p className="hero-sub">{t.nikkah}</p>
-          <div className="hero-date">04 · 09 · 2026</div>
+          <div className="hero-date">Nikkah · Lahore</div>
         </div>
         <div className="scroll-cue"><span />{t.scroll}</div>
       </section>
@@ -174,6 +236,14 @@ export default function Home() {
           <blockquote>“{t.blessing}.”</blockquote>
           <cite>{t.blessingRef}</cite>
         </div>
+      </section>
+
+      <section className="scratch-section section-pad">
+        <div className="reveal section-heading">
+          <span className="eyebrow">Save our date</span>
+          <h2>A little surprise</h2>
+        </div>
+        <div className="reveal"><ScratchHeart /></div>
       </section>
 
       <section className="countdown-section section-pad">
@@ -194,7 +264,7 @@ export default function Home() {
           <p className="eyebrow">The sacred celebration</p>
           <h2>{t.event}</h2>
           <p className="event-intro">{t.eventText}</p>
-          <div className="date-display"><strong>04</strong><span>SEPTEMBER<br />2026</span></div>
+          <p className="family-line">Mr. Muhammad Habib, father of the bride, together with the families, requests the honour of your presence.</p>
           <div className="event-details">
             <p>{t.date}</p>
             <p>Nikkah · 6:30 PM</p>
@@ -205,9 +275,18 @@ export default function Home() {
             <p>{t.address}</p>
           </div>
           <div className="action-row">
-            <a href="https://maps.google.com/?q=Gulberg+III+Lahore+Pakistan" target="_blank" rel="noreferrer">⌖ {t.directions}</a>
+            <a href="https://maps.app.goo.gl/uTwPg4WyR5AWB7UGA?g_st=ic" target="_blank" rel="noreferrer">⌖ {t.directions}</a>
             <a href={calendarHref} target="_blank" rel="noreferrer">＋ {t.calendar}</a>
           </div>
+        </div>
+      </section>
+
+      <section className="dua-section section-pad">
+        <div className="reveal verse-frame">
+          <span className="ornament">❦</span>
+          <p className="arabic">بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
+          <blockquote>“May Allah bless you both, shower His blessings upon you, and unite you in goodness.”</blockquote>
+          <cite>Ameen</cite>
         </div>
       </section>
 

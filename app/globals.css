@@ -31,3 +31,20 @@
 .attire-section{background:#fffaf3}.gallery-image{background-image:url('/nikkah-hero-light.png')}.gallery-image:after{background:linear-gradient(transparent 55%,rgba(105,72,66,.62))}
 .rsvp-section{background-image:linear-gradient(rgba(255,249,241,.88),rgba(248,231,226,.94)),url('/nikkah-hero-light.png')}
 footer{background:#efe1dc;color:#806b64}.footer-monogram{color:#a98647}
+
+/* Lahore haveli entrance */
+.gate-panel{background-image:url('/lahore-haveli-doors.png');background-repeat:no-repeat;background-size:200% 100%;border:0}
+.gate-left{background-position:left center}.gate-right{background-position:right center}.gate-panel:before{display:none}
+.gate-content{padding:1.5rem 1.25rem;background:rgba(255,250,242,.82);border:1px solid rgba(180,147,85,.58);box-shadow:0 18px 55px rgba(67,43,36,.22);backdrop-filter:blur(7px);border-radius:48% 48% 1.2rem 1.2rem / 18% 18% 1.2rem 1.2rem}
+.gate-monogram{margin:1.1rem 0 .4rem}.seal-button{margin:1.2rem auto .45rem}.gate-content p{margin:.5rem 0}
+
+/* Heart-shaped scratch reveal */
+.scratch-section{background:linear-gradient(180deg,#fffaf2,#f8e8e5);text-align:center}
+.scratch-heart{position:relative;width:min(86vw,430px);aspect-ratio:1.05;margin:0 auto;filter:drop-shadow(0 24px 35px rgba(126,85,77,.18));clip-path:polygon(50% 98%,8% 56%,2% 39%,5% 22%,17% 8%,31% 3%,43% 8%,50% 17%,57% 8%,69% 3%,83% 8%,95% 22%,98% 39%,92% 56%)}
+.heart-date{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:1rem;background:linear-gradient(145deg,#f4cfd1,#fff8ed 58%,#ead19a);color:#7c4d50}
+.heart-date strong{font-size:clamp(4.4rem,16vw,7rem);font-weight:400;line-height:1}.heart-date span{text-align:left;letter-spacing:.16em;line-height:1.7;font-size:.82rem}
+.scratch-heart canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;transition:opacity .7s ease}
+.scratch-heart.date-revealed canvas{opacity:0;pointer-events:none}.scratch-heart button{position:absolute;left:50%;bottom:13%;transform:translateX(-50%);z-index:2;border:1px solid rgba(255,255,255,.7);background:rgba(255,250,242,.86);color:#76514d;padding:.6rem .9rem;text-transform:uppercase;letter-spacing:.12em;font-size:.58rem;cursor:pointer}.date-revealed button{opacity:0;pointer-events:none}
+.family-line{max-width:560px;margin:1rem auto 2.5rem;color:var(--muted);font-style:italic;line-height:1.8;border-block:1px solid rgba(180,147,85,.34);padding:1.3rem}
+.dua-section{background:#fffaf2;text-align:center}.dua-section .verse-frame{background:rgba(255,255,255,.52)}
+@media(max-width:680px){.gate-content{width:min(78%,360px);padding:1.1rem}.gate-content .tiny-caps{font-size:.65rem}.gate-monogram{font-size:3.2rem}.seal-button{width:70px;height:70px}.scratch-heart{width:min(95vw,400px)}}

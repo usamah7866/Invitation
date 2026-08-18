@@ -10,9 +10,9 @@ export const metadata: Metadata = {
     title: "Ammar & Khaula · Nikkah",
     description: "4 September 2026 · Lahore, Pakistan",
     type: "website",
-    images: [{ url: "/og-light.png", width: 1744, height: 913, alt: "Ammar and Khaula's Nikkah invitation" }],
+    images: [{ url: "/og-doors.png", width: 1744, height: 913, alt: "Ammar and Khaula's Nikkah invitation" }],
   },
-  twitter: { card: "summary_large_image", images: ["/og-light.png"] },
+  twitter: { card: "summary_large_image", images: ["/og-doors.png"] },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
