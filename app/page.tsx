@@ -174,6 +174,8 @@ export default function Home() {
   const [musicOn, setMusicOn] = useState(false);
   const [rsvpSent, setRsvpSent] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
+  const audioContextRef = useRef<AudioContext | null>(null);
+  const melodyTimerRef = useRef<number | null>(null);
   const countdown = useCountdown();
   const t = copy[language];
 
@@ -201,14 +203,50 @@ export default function Home() {
     return `https://calendar.google.com/calendar/render?${params}`;
   }, []);
 
+  const startMelody = async () => {
+    const AudioContextClass = window.AudioContext;
+    const context = audioContextRef.current ?? new AudioContextClass();
+    audioContextRef.current = context;
+    await context.resume();
+    if (melodyTimerRef.current !== null) return;
+
+    const harmonies = [[261.63, 329.63, 392], [220, 277.18, 329.63], [246.94, 311.13, 369.99], [196, 261.63, 329.63]];
+    let harmony = 0;
+    const playHarmony = () => {
+      const now = context.currentTime;
+      harmonies[harmony % harmonies.length].forEach((frequency, index) => {
+        const oscillator = context.createOscillator();
+        const gain = context.createGain();
+        oscillator.type = index === 1 ? "triangle" : "sine";
+        oscillator.frequency.value = frequency;
+        gain.gain.setValueAtTime(.0001, now);
+        gain.gain.exponentialRampToValueAtTime(index === 0 ? .035 : .022, now + 1.2);
+        gain.gain.exponentialRampToValueAtTime(.0001, now + 4.8);
+        oscillator.connect(gain).connect(context.destination);
+        oscillator.start(now + index * .08);
+        oscillator.stop(now + 5);
+      });
+      harmony += 1;
+    };
+    playHarmony();
+    melodyTimerRef.current = window.setInterval(playHarmony, 4600);
+  };
+
+  const stopMelody = async () => {
+    if (melodyTimerRef.current !== null) window.clearInterval(melodyTimerRef.current);
+    melodyTimerRef.current = null;
+    await audioContextRef.current?.suspend();
+  };
+
   const toggleMusic = async () => {
-    if (!audioRef.current) return;
-    if (musicOn) audioRef.current.pause();
-    else {
-      audioRef.current.volume = 0.28;
-      await audioRef.current.play();
+    if (musicOn) {
+      audioRef.current?.pause();
+      await stopMelody();
+      setMusicOn(false);
+    } else {
+      await startMelody();
+      setMusicOn(true);
     }
-    setMusicOn(!musicOn);
   };
 
   const openInvitation = async () => {
@@ -217,8 +255,7 @@ export default function Home() {
     window.setTimeout(() => setIntroPlaying(false), 9000);
     document.body.classList.add("invitation-open");
     try {
-      if (audioRef.current) audioRef.current.volume = 0.28;
-      await audioRef.current?.play();
+      await startMelody();
       setMusicOn(true);
     } catch {
       setMusicOn(false);
