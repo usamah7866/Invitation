@@ -345,7 +345,7 @@ export default function Home() {
         <div className="hero-shade" />
         <div className="hero-content">
           <p className="eyebrow">{t.invitation}</p>
-          <h1><span>Ammar Khan<small>Energy Professional</small></span><em>&amp;</em><span>Khaula Habib<small>Doctor of Dietetics &amp; Nutrition</small></span></h1>
+          <h1><span>Ammar Khan<small>Energy Professional</small></span><em>&amp;</em><span>Khaula Habib<small>Nutrition &amp; Food Safety Professional</small></span></h1>
           <p className="hero-sub">{t.nikkah}</p>
           <div className="hero-date">Nikkah · Lahore</div>
         </div>
