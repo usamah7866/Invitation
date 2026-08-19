@@ -97,7 +97,7 @@ footer{background:#efe1dc;color:#806b64}.footer-monogram{color:#a98647}
 @media(max-width:680px){.hero h1 span small{margin-top:.65rem;max-width:260px;line-height:1.5}.hero h1{font-size:clamp(3rem,14vw,5rem)}}
 
 /* Pastel haveli doors and parents' blessings */
-.gate-panel{background-image:url('/lahore-floral-doors-v3.png');background-blend-mode:normal;filter:none}
+.gate-panel{background-image:url('/lahore-floral-doors-v4.png');background-blend-mode:normal;filter:none}
 .parents-blessing{margin:0 auto 2rem;padding:1.5rem 0;border-block:1px solid rgba(180,147,85,.38);max-width:620px}.parents-blessing>p{margin:0 0 1.2rem;color:var(--gold);font-style:italic;font-size:1.05rem}.parents-blessing>div{display:flex;align-items:center;justify-content:center;gap:1.5rem}.parents-blessing span{flex:1}.parents-blessing small{display:block;text-transform:uppercase;letter-spacing:.14em;font:600 .56rem Arial,sans-serif;color:var(--muted);margin-bottom:.4rem}.parents-blessing strong{display:block;font-size:1.15rem;font-weight:400;color:var(--ink)}.parents-blessing i{width:1px;height:42px;background:rgba(180,147,85,.35)}
 @media(max-width:680px){.parents-blessing>div{flex-direction:column;gap:1rem}.parents-blessing i{width:50px;height:1px}}
 
