@@ -7,7 +7,7 @@ const EVENT_DATE = new Date("2026-09-04T16:00:00+05:00");
 const copy = {
   en: {
     open: "Tap to open",
-    invitation: "We, Ammar Khan and Khaula Habib,",
+    invitation: "WE",
     nikkah: "joyfully invite you to celebrate our Nikkah",
     scroll: "Scroll to begin",
     blessing: "And He placed between you affection and mercy",
@@ -170,14 +170,13 @@ function ScratchHeart() {
 export default function Home() {
   const [opened, setOpened] = useState(false);
   const [introPlaying, setIntroPlaying] = useState(false);
-  const [language, setLanguage] = useState<"en" | "ur">("en");
   const [musicOn, setMusicOn] = useState(false);
   const [rsvpSent, setRsvpSent] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
   const audioContextRef = useRef<AudioContext | null>(null);
   const melodyTimerRef = useRef<number | null>(null);
   const countdown = useCountdown();
-  const t = copy[language];
+  const t = copy.en;
 
   useEffect(() => {
     if (audioRef.current) audioRef.current.volume = 0.28;
@@ -281,7 +280,7 @@ export default function Home() {
   const openInvitation = async () => {
     setOpened(true);
     setIntroPlaying(true);
-    window.setTimeout(() => setIntroPlaying(false), 9000);
+    window.setTimeout(() => setIntroPlaying(false), 6200);
     document.body.classList.add("invitation-open");
     try {
       await startMelody();
@@ -304,7 +303,7 @@ export default function Home() {
   };
 
   return (
-    <main className={language === "ur" ? "urdu" : ""} dir={language === "ur" ? "rtl" : "ltr"}>
+    <main>
       <audio ref={audioRef} loop preload="auto" playsInline>
         <source src="/nikkah-ambient.m4a" type="audio/mp4" />
       </audio>
@@ -313,7 +312,6 @@ export default function Home() {
         <div className="cinematic-intro" aria-label="A cinematic welcome to the Nikkah invitation">
           <div className="cinematic-shot cinematic-lahore"><div><small>Old Lahore</small><p>Where a new chapter begins</p></div></div>
           <div className="cinematic-shot cinematic-details"><div><small>Blush &amp; ivory</small><p>Two hearts. One sacred promise.</p></div></div>
-          <div className="cinematic-shot cinematic-finale"><div><small>4 September 2026</small><p>Ammar Khan <em>&amp;</em> Khaula Habib</p></div></div>
         </div>
       )}
 
@@ -338,9 +336,6 @@ export default function Home() {
       </div>
 
       <nav className="floating-nav" aria-label="Invitation controls">
-        <button onClick={() => setLanguage(language === "en" ? "ur" : "en")} aria-label="Change language">
-          {language === "en" ? "اردو" : "EN"}
-        </button>
         <button onClick={toggleMusic} aria-label={musicOn ? "Mute music" : "Play music"}>
           {musicOn ? "♫" : "♪̸"}
         </button>

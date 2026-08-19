@@ -126,3 +126,11 @@ footer{background:#efe1dc;color:#806b64}.footer-monogram{color:#a98647}
 .gate-arabic{margin:0;font-family:"Noto Nastaliq Urdu","Traditional Arabic","Segoe UI",serif;font-size:clamp(1.55rem,4.6vw,3rem);line-height:1.75;color:#76554e}.gate-translation{margin:.55rem 0 0!important;font:italic clamp(.82rem,2vw,1.05rem) Georgia,serif!important;letter-spacing:.08em;color:#806963!important}
 .gate-content .open-copy{margin-bottom:0}
 @media(max-width:680px){.gate-inscription{top:47%;width:88vw}.gate-bismillah{font-size:clamp(1.5rem,7vw,2.25rem)}.gate-arabic{font-size:clamp(1.35rem,6.5vw,2rem)}.gate-translation{max-width:280px;margin:.45rem auto 0!important;line-height:1.5!important}.gate-content{padding-bottom:4svh}}
+
+/* Refined, quieter heading scale */
+.section-heading h2,.event-card h2,.rsvp-card h2{font-size:clamp(2.15rem,5.2vw,3.9rem)}
+.chapter-card h2{font-size:clamp(2.65rem,7vw,4.65rem);line-height:.98}
+.scenic-arch h2{font-size:clamp(2.55rem,7vw,4.4rem);line-height:.98}
+.scratch-section .section-heading h2{font-size:clamp(2.15rem,5vw,3.65rem)}
+.hero h1{font-size:clamp(2.85rem,9vw,5.8rem);line-height:.88}
+@media(max-width:680px){.chapter-card h2{font-size:2.75rem}.scenic-arch h2{font-size:2.7rem}.hero h1{font-size:clamp(2.65rem,11.5vw,4.1rem)}}
