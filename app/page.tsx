@@ -345,7 +345,7 @@ export default function Home() {
         <div className="hero-shade" />
         <div className="hero-content">
           <p className="eyebrow">{t.invitation}</p>
-          <h1><span>Ammar Khan<small>Energy Professional</small></span><em>&amp;</em><span>Khaula Habib<small>Nutrition &amp; Food Safety Professional</small></span></h1>
+          <h1><span>Ammar Khan<small>Energy Professional</small></span><em>&amp;</em><span>Khaula Habib<small>Dr. of Dietetics &amp; Nutrition</small></span></h1>
           <p className="hero-sub">{t.nikkah}</p>
           <div className="hero-date">Nikkah · Lahore</div>
         </div>
@@ -407,7 +407,7 @@ export default function Home() {
           <p className="event-intro">{t.eventText}</p>
           <div className="parents-blessing">
             <p>With the loving blessings of our parents</p>
-            <div><span><small>Ammar, son of</small><strong>Mr. Muhammad Faheem</strong></span><i /><span><small>Khaula, daughter of</small><strong>Mr. Muhammad Habib</strong></span></div>
+            <div><span><small>Ammar, son of</small><strong>Mr. Muhammad Faheem</strong><b>&amp;</b><strong>Mrs. Mahrukh Faheem</strong></span><i /><span><small>Khaula, daughter of</small><strong>Mr. Muhammad Habib</strong><b>&amp;</b><strong>Mrs. Farkhanda Habib</strong></span></div>
           </div>
           <p className="family-line">Mr. Muhammad Habib, father of the bride, together with the families, requests the honour of your presence.</p>
           <div className="event-details">
@@ -416,7 +416,7 @@ export default function Home() {
             <p>Dinner · 8:00 PM</p>
           </div>
           <div className="agenda-summary">
-            <p>Guest Arrival <strong>3:30 PM</strong></p><p>Nikkah <strong>4:00 PM</strong></p><p>Mulaqat &amp; Mubarakbad <strong>5:00 PM</strong></p><p>Dinner <strong>7:00 PM</strong></p><p>Khuda Hafiz <strong>8:30 PM</strong></p>
+            <p>Istaqbal-e-Mehmanan <strong>3:30 PM</strong></p><p>Aqd-e-Nikkah <strong>4:00 PM</strong></p><p>Mulaqat-o-Mubarakbad <strong>5:00 PM</strong></p><p>Dawat-e-Ta&apos;am <strong>7:00 PM</strong></p><p>Rukhsat-e-Mehmanan <strong>8:30 PM</strong></p>
           </div>
           <div className="venue-block">
             <div className="venue-photo" role="img" aria-label="Entrance of DESOM Club Lahore" />
@@ -442,7 +442,7 @@ export default function Home() {
       <section className="timeline-section section-pad">
         <div className="reveal section-heading light"><span className="eyebrow">{t.program}</span><h2>One beautiful evening</h2></div>
         <div className="timeline">
-          {[["03:30", "PM", "Guest Arrival", "Welcome drinks & warm greetings"], ["04:00", "PM", "Nikkah Ceremony", "Ijab-o-Qubool and duas"], ["05:00", "PM", "Mulaqat & Mubarakbad", "Family gathering, congratulations & meet-and-greet"], ["07:00", "PM", "Buffet Dinner", "Dawat Section, DESOM Club"], ["08:30", "PM", "Khuda Hafiz", "The evening gently concludes"]].map((item, index) => (
+          {[["03:30", "PM", "Istaqbal-e-Mehmanan", "Welcome drinks & warm greetings"], ["04:00", "PM", "Aqd-e-Nikkah", "Ijab-o-Qubool and duas"], ["05:00", "PM", "Mulaqat-o-Mubarakbad", "Family gathering, congratulations & meet-and-greet"], ["07:00", "PM", "Dawat-e-Ta'am", "Dawat Section, DESOM Club"], ["08:30", "PM", "Rukhsat-e-Mehmanan", "The evening gently concludes"]].map((item, index) => (
             <article className="reveal timeline-item" key={item[2]} style={{ transitionDelay: `${index * 90}ms` }}>
               <div className="time"><strong>{item[0]}</strong><span>{item[1]}</span></div><i />
               <div><h3>{item[2]}</h3><p>{item[3]}</p></div>
