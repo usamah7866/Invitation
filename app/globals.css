@@ -134,3 +134,9 @@ footer{background:#efe1dc;color:#806b64}.footer-monogram{color:#a98647}
 .scratch-section .section-heading h2{font-size:clamp(2.15rem,5vw,3.65rem)}
 .hero h1{font-size:clamp(2.85rem,9vw,5.8rem);line-height:.88}
 @media(max-width:680px){.chapter-card h2{font-size:2.75rem}.scenic-arch h2{font-size:2.7rem}.hero h1{font-size:clamp(2.65rem,11.5vw,4.1rem)}}
+
+/* Centered cinematic captions */
+.cinematic-shot{place-items:center;padding:clamp(2rem,6vw,5rem)}
+.cinematic-shot>div{width:min(88vw,760px);display:flex;align-items:center;justify-content:center}
+.cinematic-shot p{max-width:680px;margin:0;text-align:center;font-size:clamp(2rem,6vw,4.25rem);line-height:1.12;letter-spacing:.01em;text-wrap:balance}
+@media(max-width:680px){.cinematic-shot{padding:1.5rem}.cinematic-shot p{max-width:330px;font-size:clamp(2rem,9vw,3.15rem);line-height:1.14}}

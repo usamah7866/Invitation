@@ -310,8 +310,8 @@ export default function Home() {
 
       {introPlaying && (
         <div className="cinematic-intro" aria-label="A cinematic welcome to the Nikkah invitation">
-          <div className="cinematic-shot cinematic-lahore"><div><small>Old Lahore</small><p>Where a new chapter begins</p></div></div>
-          <div className="cinematic-shot cinematic-details"><div><small>Blush &amp; ivory</small><p>Two hearts. One sacred promise.</p></div></div>
+          <div className="cinematic-shot cinematic-lahore"><div><p>Where a new chapter begins</p></div></div>
+          <div className="cinematic-shot cinematic-details"><div><p>Two hearts. One sacred promise.</p></div></div>
         </div>
       )}
 
