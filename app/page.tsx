@@ -347,7 +347,7 @@ export default function Home() {
         <div className="hero-shade" />
         <div className="hero-content">
           <p className="eyebrow">{t.invitation}</p>
-          <h1><span>Ammar Khan<small>Energy Professional</small></span><em>&amp;</em><span>Khaula Habib<small>Dr. of Dietetics &amp; Nutrition</small></span></h1>
+          <h1><span>Ammar Khan</span><em>&amp;</em><span>Khaula Habib</span></h1>
           <p className="hero-sub">{t.nikkah}</p>
           <div className="hero-date">Nikkah · Lahore</div>
         </div>
@@ -409,7 +409,7 @@ export default function Home() {
           <p className="event-intro">{t.eventText}</p>
           <div className="parents-blessing">
             <p>With the loving blessings of our parents</p>
-            <div><span><small>Ammar, son of</small><strong>Mr. Muhammad Faheem</strong><b>&amp;</b><strong>Mrs. Mahrukh Faheem</strong></span><i /><span><small>Khaula, daughter of</small><strong>Mr. Muhammad Habib</strong><b>&amp;</b><strong>Mrs. Farkhanda Habib</strong></span></div>
+            <div><span><small>Ammar, son of</small><strong>Mr. Faheem Ud Din</strong><b>&amp;</b><strong>Mrs. Mahrukh Faheem</strong></span><i /><span><small>Khaula, daughter of</small><strong>Mr. Muhammad Habib</strong><b>&amp;</b><strong>Mrs. Farkhanda Habib</strong></span></div>
           </div>
           <p className="family-line">Mr. Muhammad Habib, father of the bride, together with the families, requests the honour of your presence.</p>
           <div className="event-details">
