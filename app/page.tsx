@@ -16,7 +16,7 @@ const copy = {
     eventText: "We would be honoured to have you witness our sacred promise and celebrate this beautiful beginning with us.",
     date: "Friday · 4 September 2026",
     venue: "Marabelle by Zafar Group",
-    address: "Saddar Town · Lahore, Pakistan",
+    address: "Garrison Halls, Lahore",
     directions: "Open directions",
     calendar: "Add to calendar",
     attire: "A note on attire",
@@ -197,7 +197,7 @@ export default function Home() {
       text: "Ammar & Khaula's Nikkah",
       dates: "20260904T120000Z/20260904T150000Z",
       details: "Join Ammar Khan and Khaula Habib as they celebrate their Nikkah.",
-      location: "Marabelle by Zafar Group, Saddar Town, Lahore, Pakistan",
+      location: "Marabelle by Zafar Group, Garrison Halls, Lahore",
     });
     return `https://calendar.google.com/calendar/render?${params}`;
   }, []);
