@@ -195,7 +195,7 @@ export default function Home() {
     const params = new URLSearchParams({
       action: "TEMPLATE",
       text: "Ammar & Khaula's Nikkah",
-      dates: "20260904T120000Z/20260904T150000Z",
+      dates: "20260904T113000Z/20260904T150000Z",
       details: "Join Ammar Khan and Khaula Habib as they celebrate their Nikkah.",
       location: "Marabelle by Zafar Group, Garrison Halls, Lahore",
     });
@@ -418,7 +418,7 @@ export default function Home() {
             <p>Dinner · 7:30 PM</p>
           </div>
           <div className="agenda-summary">
-            <p>Istaqbal-e-Mehmanan <strong>5:00 PM</strong></p><p>Aqd-e-Nikkah <strong>5:15 PM</strong></p><p>Mulaqat-o-Mubarakbad <strong>6:00 PM</strong></p><p>Dawat-e-Ta&apos;am <strong>7:30 PM</strong></p><p>Rukhsat-e-Mehmanan <strong>8:00 PM</strong></p>
+            <p>Istaqbal-e-Mehmanan <strong>4:30 PM</strong></p><p>Aqd-e-Nikkah <strong>5:15 PM</strong></p><p>Mulaqat-o-Mubarakbad <strong>6:00 PM</strong></p><p>Dawat-e-Ta&apos;am <strong>7:30 PM</strong></p><p>Rukhsat-e-Mehmanan <strong>8:00 PM</strong></p>
           </div>
           <div className="venue-block">
             <div className="venue-photo" role="img" aria-label="Entrance of Marabelle by Zafar Group, Lahore" />
@@ -444,7 +444,7 @@ export default function Home() {
       <section className="timeline-section section-pad">
         <div className="reveal section-heading light"><span className="eyebrow">{t.program}</span><h2>One beautiful evening</h2></div>
         <div className="timeline">
-          {[["05:00", "PM", "Istaqbal-e-Mehmanan", "Welcome drinks & warm greetings"], ["05:15", "PM", "Aqd-e-Nikkah", "Ijab-o-Qubool and duas"], ["06:00", "PM", "Mulaqat-o-Mubarakbad", "Family gathering, congratulations & meet-and-greet"], ["07:30", "PM", "Dawat-e-Ta'am", "Dinner at Marabelle"], ["08:00", "PM", "Rukhsat-e-Mehmanan", "The evening gently concludes"]].map((item, index) => (
+          {[["04:30", "PM", "Istaqbal-e-Mehmanan", "Welcome drinks & warm greetings"], ["05:15", "PM", "Aqd-e-Nikkah", "Ijab-o-Qubool and duas"], ["06:00", "PM", "Mulaqat-o-Mubarakbad", "Family gathering, congratulations & meet-and-greet"], ["07:30", "PM", "Dawat-e-Ta'am", "Dinner at Marabelle"], ["08:00", "PM", "Rukhsat-e-Mehmanan", "The evening gently concludes"]].map((item, index) => (
             <article className="reveal timeline-item" key={item[2]} style={{ transitionDelay: `${index * 90}ms` }}>
               <div className="time"><strong>{item[0]}</strong><span>{item[1]}</span></div><i />
               <div><h3>{item[2]}</h3><p>{item[3]}</p></div>
