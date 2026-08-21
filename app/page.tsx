@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 
-const EVENT_DATE = new Date("2026-09-04T16:00:00+05:00");
+const EVENT_DATE = new Date("2026-09-04T17:15:00+05:00");
 
 const copy = {
   en: {
@@ -15,8 +15,8 @@ const copy = {
     event: "The Nikkah",
     eventText: "We would be honoured to have you witness our sacred promise and celebrate this beautiful beginning with us.",
     date: "Friday · 4 September 2026",
-    venue: "DESOM Club · Crystal Hall",
-    address: "Enter from Gate 1 · Lahore, Pakistan",
+    venue: "Marabelle by Zafar Group",
+    address: "Saddar Town · Lahore, Pakistan",
     directions: "Open directions",
     calendar: "Add to calendar",
     attire: "A note on attire",
@@ -195,9 +195,9 @@ export default function Home() {
     const params = new URLSearchParams({
       action: "TEMPLATE",
       text: "Ammar & Khaula's Nikkah",
-      dates: "20260904T110000Z/20260904T153000Z",
+      dates: "20260904T120000Z/20260904T150000Z",
       details: "Join Ammar Khan and Khaula Habib as they celebrate their Nikkah.",
-      location: "DESOM Club, Crystal Hall, enter from Gate 1, Lahore, Pakistan",
+      location: "Marabelle by Zafar Group, Saddar Town, Lahore, Pakistan",
     });
     return `https://calendar.google.com/calendar/render?${params}`;
   }, []);
@@ -414,19 +414,19 @@ export default function Home() {
           <p className="family-line">Mr. Muhammad Habib, father of the bride, together with the families, requests the honour of your presence.</p>
           <div className="event-details">
             <p>{t.date}</p>
-            <p>Nikkah · 6:30 PM</p>
-            <p>Dinner · 8:00 PM</p>
+            <p>Nikkah · 5:15 PM</p>
+            <p>Dinner · 7:30 PM</p>
           </div>
           <div className="agenda-summary">
-            <p>Istaqbal-e-Mehmanan <strong>3:30 PM</strong></p><p>Aqd-e-Nikkah <strong>4:00 PM</strong></p><p>Mulaqat-o-Mubarakbad <strong>5:00 PM</strong></p><p>Dawat-e-Ta&apos;am <strong>7:00 PM</strong></p><p>Rukhsat-e-Mehmanan <strong>8:30 PM</strong></p>
+            <p>Istaqbal-e-Mehmanan <strong>5:00 PM</strong></p><p>Aqd-e-Nikkah <strong>5:15 PM</strong></p><p>Mulaqat-o-Mubarakbad <strong>6:00 PM</strong></p><p>Dawat-e-Ta&apos;am <strong>7:30 PM</strong></p><p>Rukhsat-e-Mehmanan <strong>8:00 PM</strong></p>
           </div>
           <div className="venue-block">
-            <div className="venue-photo" role="img" aria-label="Entrance of DESOM Club Lahore" />
+            <div className="venue-photo" role="img" aria-label="Entrance of Marabelle by Zafar Group, Lahore" />
             <small>{t.venue}</small>
             <p>{t.address}</p>
           </div>
           <div className="action-row">
-            <a href="https://maps.app.goo.gl/uTwPg4WyR5AWB7UGA?g_st=ic" target="_blank" rel="noreferrer">⌖ {t.directions}</a>
+            <a href="https://maps.app.goo.gl/cMj3psdQebdErDg2A?g_st=ic" target="_blank" rel="noreferrer">⌖ {t.directions}</a>
             <a href={calendarHref} target="_blank" rel="noreferrer">＋ {t.calendar}</a>
           </div>
         </div>
@@ -444,7 +444,7 @@ export default function Home() {
       <section className="timeline-section section-pad">
         <div className="reveal section-heading light"><span className="eyebrow">{t.program}</span><h2>One beautiful evening</h2></div>
         <div className="timeline">
-          {[["03:30", "PM", "Istaqbal-e-Mehmanan", "Welcome drinks & warm greetings"], ["04:00", "PM", "Aqd-e-Nikkah", "Ijab-o-Qubool and duas"], ["05:00", "PM", "Mulaqat-o-Mubarakbad", "Family gathering, congratulations & meet-and-greet"], ["07:00", "PM", "Dawat-e-Ta'am", "Dawat Section, DESOM Club"], ["08:30", "PM", "Rukhsat-e-Mehmanan", "The evening gently concludes"]].map((item, index) => (
+          {[["05:00", "PM", "Istaqbal-e-Mehmanan", "Welcome drinks & warm greetings"], ["05:15", "PM", "Aqd-e-Nikkah", "Ijab-o-Qubool and duas"], ["06:00", "PM", "Mulaqat-o-Mubarakbad", "Family gathering, congratulations & meet-and-greet"], ["07:30", "PM", "Dawat-e-Ta'am", "Dinner at Marabelle"], ["08:00", "PM", "Rukhsat-e-Mehmanan", "The evening gently concludes"]].map((item, index) => (
             <article className="reveal timeline-item" key={item[2]} style={{ transitionDelay: `${index * 90}ms` }}>
               <div className="time"><strong>{item[0]}</strong><span>{item[1]}</span></div><i />
               <div><h3>{item[2]}</h3><p>{item[3]}</p></div>
@@ -494,8 +494,8 @@ export default function Home() {
           <span className="ornament">❦</span>
           <p className="eyebrow">Counting down to forever</p>
           <h2>Ammar <em>&amp;</em> Khaula</h2>
-          <p>4 September 2026 · Crystal Hall · DESOM Club</p>
-          <a href="https://maps.app.goo.gl/uTwPg4WyR5AWB7UGA?g_st=ic" target="_blank" rel="noreferrer">Open venue directions</a>
+          <p>4 September 2026 · Marabelle · Lahore</p>
+          <a href="https://maps.app.goo.gl/cMj3psdQebdErDg2A?g_st=ic" target="_blank" rel="noreferrer">Open venue directions</a>
         </div>
       </section>
 
