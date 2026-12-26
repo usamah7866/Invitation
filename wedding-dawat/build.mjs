@@ -1,4 +1,5 @@
-import { cp, mkdir, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 import { invitedEvents } from "./src/march-events.js";
@@ -7,6 +8,8 @@ const domain = "https://weddingdawat.online";
 const target = new URL("./dist/", import.meta.url);
 const assets = new URL("assets/", target);
 const variants = ["barat", "walima", "both"];
+const stylesheet = await readFile(new URL("./assets/invitation.css", import.meta.url));
+const cssVersion = createHash("sha256").update(stylesheet).digest("hex").slice(0, 10);
 
 function escapeHtml(text) {
   return text.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
@@ -23,7 +26,7 @@ function page(kind) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#fffefa">
+  <meta name="theme-color" content="#ffffff">
   <meta name="robots" content="noindex, nofollow">
   <title>${title}</title>
   <meta name="description" content="${description}">
@@ -36,7 +39,7 @@ function page(kind) {
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/assets/invitation.css">
+  <link rel="stylesheet" href="/assets/invitation.css?v=${cssVersion}">
 </head>
 <body>
   <div id="nikkah-card" data-invitation="${kind}"></div>

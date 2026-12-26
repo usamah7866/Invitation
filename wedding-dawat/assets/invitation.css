@@ -18,31 +18,36 @@
   --fine-gold: #c99b4d;
   font-family: Georgia, "Times New Roman", serif;
   color: var(--ink);
-  background: #eee3d0;
+  background: white;
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; }
+html, body, #nikkah-card { width: 100%; height: 100%; margin: 0; }
+body { overflow: hidden; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--maroon); outline-offset: 3px; }
 p, h1, h2, address { margin: 0; }
 
 .invitation-player {
+  position: fixed;
+  inset: 0;
   display: grid;
   place-items: center;
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
-  background: radial-gradient(ellipse at 50% 30%, #fffcf4, #eee3d0);
+  background: white;
 }
 
 .invitation-screen {
   position: relative;
   isolation: isolate;
-  container-type: inline-size;
-  width: min(100%, 560px, 56.25dvh);
-  aspect-ratio: 9 / 16;
+  container-type: size;
+  --card-unit: min(1cqw, .5625cqh);
+  width: min(100%, 56.25vh);
+  width: min(100%, 56.25dvh);
+  height: 100%;
   overflow: hidden;
   text-align: center;
   background: var(--ivory);
@@ -121,12 +126,12 @@ p, h1, h2, address { margin: 0; }
 
 .player-cover {
   z-index: 4;
-  gap: 6cqw;
+  gap: calc(6 * var(--card-unit));
   padding: 6% 9% 0;
 }
 
 .cover-names, .opening-names {
-  font: 400 12cqw/1 "Pinyon Script", Georgia, serif;
+  font: 400 calc(12 * var(--card-unit))/1 "Pinyon Script", Georgia, serif;
   text-shadow: 0 1px 8px #fffdf4, 0 2px 14px white;
 }
 
@@ -150,7 +155,7 @@ p, h1, h2, address { margin: 0; }
   place-content: center;
   justify-items: center;
   gap: 3px;
-  width: clamp(88px, 26cqw, 125px);
+  width: clamp(88px, calc(26 * var(--card-unit)), 125px);
   aspect-ratio: 1;
   padding: 14px;
   border: 1px solid #731e31;
@@ -160,7 +165,7 @@ p, h1, h2, address { margin: 0; }
     radial-gradient(ellipse at 27% 21%, #ac5263 0%, transparent 47%),
     radial-gradient(ellipse at 42% 47%, #8b2d44, #591124 78%);
   box-shadow: inset 3px 3px 7px #eab39e63, inset -4px -5px 8px #320611b5, 0 7px 17px #44192660;
-  font: 600 clamp(10px, 2.5cqw, 12px)/1.1 Georgia, serif;
+  font: 600 clamp(10px, calc(2.5 * var(--card-unit)), 12px)/1.1 Georgia, serif;
   letter-spacing: .075em;
   text-align: center;
   text-transform: uppercase;
@@ -187,7 +192,7 @@ p, h1, h2, address { margin: 0; }
 }
 
 .invitation-seal .seal-mark { font-size: 17px; line-height: 1; }
-.invitation-seal .seal-label { font-size: clamp(12px, 3.15cqw, 15px); letter-spacing: .12em; }
+.invitation-seal .seal-label { font-size: clamp(12px, calc(3.15 * var(--card-unit)), 15px); letter-spacing: .12em; }
 .invitation-seal:hover { filter: brightness(1.1); }
 .invitation-seal:active { transform: scale(.96); }
 
@@ -199,16 +204,16 @@ p, h1, h2, address { margin: 0; }
 
 .bismillah {
   color: var(--maroon);
-  font: 400 7.4cqw/2.13 "Amiri Quran", serif;
+  font: 400 calc(7.4 * var(--card-unit))/2.13 "Amiri Quran", serif;
   white-space: nowrap;
 }
 
 .invitation-preamble {
   position: relative;
-  max-width: 55cqw;
-  margin: .9cqw auto 0;
-  padding-top: 2cqw;
-  font-size: 3.55cqw;
+  max-width: calc(55 * var(--card-unit));
+  margin: calc(.9 * var(--card-unit)) auto 0;
+  padding-top: calc(2 * var(--card-unit));
+  font-size: calc(3.55 * var(--card-unit));
   line-height: 1.27;
 }
 
@@ -222,9 +227,9 @@ p, h1, h2, address { margin: 0; }
 }
 
 .event-label {
-  margin-top: 1.25cqw;
+  margin-top: calc(1.25 * var(--card-unit));
   color: var(--maroon);
-  font-size: 4.8cqw;
+  font-size: calc(4.8 * var(--card-unit));
   letter-spacing: .09em;
   line-height: 1.15;
   text-transform: uppercase;
@@ -234,33 +239,33 @@ p, h1, h2, address { margin: 0; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: 2.6cqw;
+  margin-top: calc(2.6 * var(--card-unit));
   color: var(--maroon);
-  font: 400 10.1cqw/.87 "Pinyon Script", Georgia, serif;
+  font: 400 calc(10.1 * var(--card-unit))/.87 "Pinyon Script", Georgia, serif;
 }
 
 .invitation-title h1 span { display: block; white-space: nowrap; }
 .invitation-title h1 .ampersand {
-  margin: .6cqw 0 1cqw;
+  margin: calc(.6 * var(--card-unit)) 0 calc(1 * var(--card-unit));
   color: var(--gold);
-  font: italic 4.3cqw/1 Georgia, serif;
+  font: italic calc(4.3 * var(--card-unit))/1 Georgia, serif;
 }
 
 .families {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1cqw;
-  margin: 2.7cqw auto 0;
-  font-size: 3.1cqw;
+  gap: calc(1 * var(--card-unit));
+  margin: calc(2.7 * var(--card-unit)) auto 0;
+  font-size: calc(3.1 * var(--card-unit));
   line-height: 1.19;
 }
 
 .families p + p { border-inline-start: 1px solid #c99b4d68; }
 .families small {
   display: block;
-  margin-bottom: .3cqw;
+  margin-bottom: calc(.3 * var(--card-unit));
   color: #845d2c;
-  font-size: 2.65cqw;
+  font-size: calc(2.65 * var(--card-unit));
   font-style: italic;
 }
 
@@ -271,34 +276,34 @@ p, h1, h2, address { margin: 0; }
 }
 
 .event-details h2 {
-  margin: .7cqw 0 .7cqw;
+  margin: calc(.7 * var(--card-unit)) 0 calc(.7 * var(--card-unit));
   color: var(--maroon);
-  font-size: 5.45cqw;
+  font-size: calc(5.45 * var(--card-unit));
   font-weight: 400;
   line-height: 1;
 }
 
 .event-details h2::before, .event-details h2::after {
   display: inline-block;
-  width: 8cqw;
+  width: calc(8 * var(--card-unit));
   height: 1px;
-  margin: 0 2cqw .23em;
+  margin: 0 calc(2 * var(--card-unit)) .23em;
   background: var(--fine-gold);
   content: "";
 }
 
 .event-date {
-  font-size: 3.65cqw;
+  font-size: calc(3.65 * var(--card-unit));
   font-weight: 700;
   line-height: 1.22;
 }
 
 .event-date span { color: #7b5222; font-weight: 400; }
-.event-venue { margin-top: 1.5cqw; color: var(--maroon); font-size: 4.15cqw; line-height: 1.1; }
+.event-venue { margin-top: calc(1.5 * var(--card-unit)); color: var(--maroon); font-size: calc(4.15 * var(--card-unit)); line-height: 1.1; }
 .event-details address {
-  margin: .65cqw auto 0;
-  max-width: 65cqw;
-  font: 400 3.3cqw/1.15 Georgia, serif;
+  margin: calc(.65 * var(--card-unit)) auto 0;
+  max-width: calc(65 * var(--card-unit));
+  font: 400 calc(3.3 * var(--card-unit))/1.15 Georgia, serif;
 }
 
 .event-details a {
@@ -307,7 +312,7 @@ p, h1, h2, address { margin: 0; }
   gap: .6em;
   min-height: 44px;
   color: var(--maroon);
-  font-size: max(12px, 3.35cqw);
+  font-size: max(12px, calc(3.35 * var(--card-unit)));
   text-decoration-color: var(--fine-gold);
   text-underline-offset: .2em;
 }
@@ -315,36 +320,37 @@ p, h1, h2, address { margin: 0; }
 .event-selector {
   display: flex;
   justify-content: center;
-  gap: 2cqw;
-  margin-bottom: 1.1cqw;
+  gap: calc(2 * var(--card-unit));
+  margin-bottom: calc(1.1 * var(--card-unit));
 }
 
 .event-selector button {
-  min-width: 23cqw;
+  min-width: calc(23 * var(--card-unit));
   min-height: 44px;
   padding: .25em .5em;
   border: 1px solid var(--fine-gold);
   border-radius: 2px;
   color: var(--maroon);
   background: #fffdf2;
-  font: 700 max(12px, 3.25cqw)/1.1 Georgia, serif;
+  font: 700 max(12px, calc(3.25 * var(--card-unit)))/1.1 Georgia, serif;
 }
 
 .event-selector button span { display: block; margin-top: .2em; font-size: .85em; font-weight: 400; }
 .event-selector button[aria-pressed="true"] { color: white; background: var(--maroon); border-color: var(--maroon); }
 
-@media (max-width: 700px) and (orientation: portrait) {
+@media (orientation: portrait) {
   .invitation-screen {
-    width: 100%;
-    height: 100%;
-    aspect-ratio: auto;
+    position: absolute;
+    inset: 0;
+    width: auto;
+    height: auto;
     box-shadow: none;
   }
 
-  .palace { background-size: 100% 100%; }
+  .palace { inset: -1px; background-size: 100% 100%; }
 
   .curtain-aperture {
-    inset: -1px;
+    inset: -2px;
     clip-path: none;
   }
 }
