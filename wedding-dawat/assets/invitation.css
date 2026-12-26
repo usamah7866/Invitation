@@ -64,8 +64,7 @@ p, h1, h2, address { margin: 0; }
 .curtain-aperture {
   position: absolute;
   z-index: 3;
-  inset: 6% 7% 0;
-  clip-path: polygon(50% 0, 61% 7%, 71% 9%, 78% 14%, 87% 16%, 96% 24%, 100% 29%, 100% 100%, 0 100%, 0 29%, 4% 24%, 13% 16%, 22% 14%, 29% 9%, 39% 7%);
+  inset: -2px;
 }
 
 .curtain {
@@ -348,9 +347,4 @@ p, h1, h2, address { margin: 0; }
   }
 
   .palace { inset: -1px; background-size: 100% 100%; }
-
-  .curtain-aperture {
-    inset: -2px;
-    clip-path: none;
-  }
 }
