@@ -30,10 +30,9 @@ p, h1, h2, address { margin: 0; }
 
 .invitation-player {
   display: grid;
-  grid-template-rows: minmax(0, 1fr) 52px;
   place-items: center;
   height: 100vh;
-  height: 100svh;
+  height: 100dvh;
   overflow: hidden;
   background: radial-gradient(ellipse at 50% 30%, #fffcf4, #eee3d0);
 }
@@ -42,7 +41,7 @@ p, h1, h2, address { margin: 0; }
   position: relative;
   isolation: isolate;
   container-type: inline-size;
-  width: min(100%, 560px, calc((100svh - 52px) * 9 / 16));
+  width: min(100%, 560px, 56.25dvh);
   aspect-ratio: 9 / 16;
   overflow: hidden;
   text-align: center;
@@ -142,15 +141,6 @@ p, h1, h2, address { margin: 0; }
   justify-content: center;
   align-items: center;
   pointer-events: none;
-}
-
-.playback-controls button {
-  min-height: 44px;
-  border: 1px solid var(--fine-gold);
-  padding: .55rem 1rem;
-  color: var(--maroon);
-  background: #fffaf3;
-  font: 600 .72rem/1.2 Georgia, serif;
 }
 
 .invitation-seal {
@@ -343,18 +333,18 @@ p, h1, h2, address { margin: 0; }
 .event-selector button span { display: block; margin-top: .2em; font-size: .85em; font-weight: 400; }
 .event-selector button[aria-pressed="true"] { color: white; background: var(--maroon); border-color: var(--maroon); }
 
-.playback-controls {
-  display: flex;
-  justify-content: center;
-  gap: .5rem;
-  width: min(100%, 560px);
-  padding: 4px;
-}
+@media (max-width: 700px) and (orientation: portrait) {
+  .invitation-screen {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    box-shadow: none;
+  }
 
-.playback-controls button {
-  border-color: transparent;
-  background: transparent;
-  text-decoration: underline;
-  text-decoration-color: var(--fine-gold);
-  text-underline-offset: .24em;
+  .palace { background-size: 100% 100%; }
+
+  .curtain-aperture {
+    inset: -1px;
+    clip-path: none;
+  }
 }

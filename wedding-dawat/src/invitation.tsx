@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { invitedEvents } from "./march-events.js";
 
@@ -45,83 +45,67 @@ export default function Invitation({ invitation }: { invitation: InvitationKind 
   const label = both ? "Barat & Walima" : events[0].title;
   const families = invitation === "walima" ? [groomFamily, brideFamily] : [brideFamily, groomFamily];
   const [seconds, setSeconds] = useState<number | null>(null);
-  const [playing, setPlaying] = useState(false);
+  const [startedAt, setStartedAt] = useState<number | null>(null);
   const [selected, setSelected] = useState(0);
-  const playhead = useRef(0);
-  const controls = useRef<HTMLButtonElement>(null);
   const music = useRef<HTMLAudioElement>(null);
   const musicTimer = useRef<number | null>(null);
 
-  useEffect(() => () => {
+  const stopMusic = useCallback(() => {
     if (musicTimer.current !== null) window.clearTimeout(musicTimer.current);
+    musicTimer.current = null;
+    music.current?.pause();
   }, []);
 
   useEffect(() => {
-    if (!playing) return;
+    const stopIfHidden = () => {
+      if (document.visibilityState === "hidden") stopMusic();
+    };
+    document.addEventListener("visibilitychange", stopIfHidden);
+    window.addEventListener("pagehide", stopMusic);
+    return () => {
+      document.removeEventListener("visibilitychange", stopIfHidden);
+      window.removeEventListener("pagehide", stopMusic);
+      stopMusic();
+    };
+  }, [stopMusic]);
+
+  useEffect(() => {
+    if (startedAt === null) return;
+    const start = startedAt;
     let frame = 0;
     let lastUpdate = -1;
-    const start = performance.now() - playhead.current * 1000;
     const tick = (now: number) => {
       const current = Math.min(duration, (now - start) / 1000);
       if (current - lastUpdate >= 1 / 36 || current === duration) {
-        playhead.current = current;
         lastUpdate = current;
         setSeconds(current);
       }
       if (current < duration) frame = requestAnimationFrame(tick);
-      else setPlaying(false);
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [duration, playing]);
-
-  function showDetails() {
-    setPlaying(false);
-    playhead.current = duration;
-    setSeconds(duration);
-    setSelected(0);
-  }
-
-  function stopMusic() {
-    if (musicTimer.current !== null) window.clearTimeout(musicTimer.current);
-    musicTimer.current = null;
-    music.current?.pause();
-  }
-
-  function resumeMusic() {
-    const timer = musicTimer.current;
-    if (timer === null) return;
-    void music.current?.play().catch((error: DOMException) => {
-      if (timer === musicTimer.current && error.name !== "AbortError") stopMusic();
-    });
-  }
+  }, [duration, startedAt]);
 
   function startMusic() {
     const audio = music.current;
     if (!audio) return;
     if (musicTimer.current !== null) window.clearTimeout(musicTimer.current);
     audio.currentTime = 0;
-    musicTimer.current = window.setTimeout(stopMusic, musicLimitMs);
-    resumeMusic();
+    const timer = window.setTimeout(stopMusic, musicLimitMs);
+    musicTimer.current = timer;
+    void audio.play().catch(() => {
+      if (timer === musicTimer.current) stopMusic();
+    });
   }
 
-  function togglePlayback() {
-    if (playing) music.current?.pause();
-    else resumeMusic();
-    setPlaying(!playing);
-  }
-
-  function playFromStart() {
+  function openInvitation() {
     startMusic();
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      showDetails();
+      setSeconds(duration);
       return;
     }
-    playhead.current = 0;
     setSeconds(0);
-    setSelected(0);
-    setPlaying(true);
-    requestAnimationFrame(() => controls.current?.focus({ preventScroll: true }));
+    setStartedAt(performance.now());
   }
 
   const time = seconds ?? 0;
@@ -178,23 +162,13 @@ export default function Invitation({ invitation }: { invitation: InvitationKind 
         {seconds === null && (
           <div className="player-cover">
             <p className="cover-names">Ammar <span>&amp;</span> Khaula</p>
-            <button className="invitation-seal" type="button" aria-label="Open invitation" onClick={playFromStart}>
+            <button className="invitation-seal" type="button" aria-label="Open invitation" onClick={openInvitation}>
               <span className="seal-mark" aria-hidden="true">✦</span>
               <span className="seal-label">Open</span>
             </button>
           </div>
         )}
       </div>
-      <nav className="playback-controls" aria-label="Invitation playback">
-        {seconds !== null && (
-          <>
-            <button ref={controls} type="button" onClick={finished ? playFromStart : togglePlayback}>
-              {finished ? "Replay invitation" : playing ? "Pause" : "Resume"}
-            </button>
-            {!finished && <button type="button" onClick={showDetails}>Show details</button>}
-          </>
-        )}
-      </nav>
     </main>
   );
 }
