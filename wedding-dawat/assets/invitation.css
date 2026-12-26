@@ -197,6 +197,7 @@ p, h1, h2, address { margin: 0; }
 }
 
 .invitation-seal .seal-mark { font-size: 17px; line-height: 1; }
+.invitation-seal .seal-label { font-size: clamp(12px, 3.15cqw, 15px); letter-spacing: .12em; }
 .invitation-seal:hover { filter: brightness(1.1); }
 .invitation-seal:active { transform: scale(.96); }
 

@@ -140,9 +140,9 @@ export default function Invitation({ invitation }: { invitation: InvitationKind 
         {seconds === null && (
           <div className="player-cover">
             <p className="cover-names">Ammar <span>&amp;</span> Khaula</p>
-            <button className="invitation-seal" type="button" onClick={playFromStart}>
+            <button className="invitation-seal" type="button" aria-label="Open invitation" onClick={playFromStart}>
               <span className="seal-mark" aria-hidden="true">✦</span>
-              <span>Open invitation</span>
+              <span className="seal-label">Open</span>
             </button>
           </div>
         )}
