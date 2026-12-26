@@ -6,7 +6,7 @@ type InvitationKind = "barat" | "walima" | "both";
 type WeddingEvent = ReturnType<typeof invitedEvents>[number];
 
 const bismillah = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
-const musicLimitMs = 60_000;
+const musicLimitMs = 25_000;
 const brideFamily = { child: "Khaula, daughter of", parents: <>Mr. Muhammad Habib<br />&amp; Mrs. Farkhanda Habib</> };
 const groomFamily = { child: "Ammar, son of", parents: <>Mr. Faheem Ud Din<br />&amp; Mrs. Mahrukh Faheem</> };
 
@@ -46,7 +46,6 @@ export default function Invitation({ invitation }: { invitation: InvitationKind 
   const families = invitation === "walima" ? [groomFamily, brideFamily] : [brideFamily, groomFamily];
   const [seconds, setSeconds] = useState<number | null>(null);
   const [playing, setPlaying] = useState(false);
-  const [musicActive, setMusicActive] = useState(false);
   const [selected, setSelected] = useState(0);
   const playhead = useRef(0);
   const controls = useRef<HTMLButtonElement>(null);
@@ -87,7 +86,6 @@ export default function Invitation({ invitation }: { invitation: InvitationKind 
     if (musicTimer.current !== null) window.clearTimeout(musicTimer.current);
     musicTimer.current = null;
     music.current?.pause();
-    setMusicActive(false);
   }
 
   function resumeMusic() {
@@ -104,7 +102,6 @@ export default function Invitation({ invitation }: { invitation: InvitationKind 
     if (musicTimer.current !== null) window.clearTimeout(musicTimer.current);
     audio.currentTime = 0;
     musicTimer.current = window.setTimeout(stopMusic, musicLimitMs);
-    setMusicActive(true);
     resumeMusic();
   }
 
@@ -139,15 +136,6 @@ export default function Invitation({ invitation }: { invitation: InvitationKind 
     <main className="invitation-player" aria-label={`${label} invitation for Ammar and Khaula`}>
       <audio ref={music} src="/assets/invitation-music.mp3" preload="metadata" onEnded={stopMusic} />
       <div className="invitation-screen" style={curtainStyle}>
-        {musicActive && (
-          <button
-            className="stop-music"
-            type="button"
-            onClick={() => { stopMusic(); controls.current?.focus({ preventScroll: true }); }}
-          >
-            Stop music
-          </button>
-        )}
         <div className="palace" aria-hidden="true" />
         <div className="opening-names" aria-hidden="true" style={{ opacity: namesOpacity }}>Ammar <span>&amp;</span> Khaula</div>
         {seconds !== null && (
