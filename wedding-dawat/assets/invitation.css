@@ -111,7 +111,7 @@ p, h1, h2, address { margin: 0; }
   );
 }
 
-.player-cover, .monogram {
+.player-cover, .opening-names {
   position: absolute;
   inset: 0;
   display: grid;
@@ -122,29 +122,29 @@ p, h1, h2, address { margin: 0; }
 
 .player-cover {
   z-index: 4;
-  gap: 3cqw;
-  padding-top: 6%;
+  gap: 6cqw;
+  padding: 6% 9% 0;
 }
 
-.cover-monogram, .monogram {
-  font: 400 22cqw/.9 "Pinyon Script", cursive;
+.cover-names, .opening-names {
+  font: 400 12cqw/1 "Pinyon Script", Georgia, serif;
   text-shadow: 0 1px 8px #fffdf4, 0 2px 14px white;
 }
 
-.cover-monogram span, .monogram span {
+.cover-names span, .opening-names span {
   color: var(--gold);
   font-size: .65em;
-  margin-inline: .01em;
+  margin-inline: .1em;
 }
 
-.monogram {
+.opening-names {
   display: flex;
   justify-content: center;
   align-items: center;
   pointer-events: none;
 }
 
-.player-cover button, .playback-controls button {
+.playback-controls button {
   min-height: 44px;
   border: 1px solid var(--fine-gold);
   padding: .55rem 1rem;
@@ -153,33 +153,81 @@ p, h1, h2, address { margin: 0; }
   font: 600 .72rem/1.2 Georgia, serif;
 }
 
-.player-cover button {
-  padding-inline: 1.35rem;
-  border-radius: 2px;
-  color: white;
-  background: var(--maroon);
-  box-shadow: 0 3px 18px #59162928;
-  letter-spacing: .1em;
+.invitation-seal {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 3px;
+  width: clamp(88px, 26cqw, 125px);
+  aspect-ratio: 1;
+  padding: 14px;
+  border: 1px solid #731e31;
+  border-radius: 48% 52% 48% 51% / 50% 48% 53% 50%;
+  color: #ffe4a6;
+  background:
+    radial-gradient(ellipse at 27% 21%, #ac5263 0%, transparent 47%),
+    radial-gradient(ellipse at 42% 47%, #8b2d44, #591124 78%);
+  box-shadow: inset 3px 3px 7px #eab39e63, inset -4px -5px 8px #320611b5, 0 7px 17px #44192660;
+  font: 600 clamp(10px, 2.5cqw, 12px)/1.1 Georgia, serif;
+  letter-spacing: .075em;
+  text-align: center;
   text-transform: uppercase;
+  transition: transform .18s ease, filter .18s ease;
 }
+
+.invitation-seal::before,
+.invitation-seal::after {
+  position: absolute;
+  z-index: -1;
+  border-radius: inherit;
+  content: "";
+}
+
+.invitation-seal::before {
+  inset: 7%;
+  border: 1px solid #f5cc9078;
+  box-shadow: inset 0 0 0 2px #480d20aa, 0 1px 2px #38050c8a;
+}
+
+.invitation-seal::after {
+  inset: 13%;
+  border: 1px dotted #f5cc907f;
+}
+
+.invitation-seal .seal-mark { font-size: 17px; line-height: 1; }
+.invitation-seal:hover { filter: brightness(1.1); }
+.invitation-seal:active { transform: scale(.96); }
 
 .invitation-title {
   position: absolute;
-  inset: 17% 12% auto;
+  inset: 16% 12% auto;
   text-shadow: 0 0 10px #fffaf2;
 }
 
 .bismillah {
   color: var(--maroon);
-  font: 400 7.4cqw/1.92 "Amiri Quran", serif;
+  font: 400 7.4cqw/2.13 "Amiri Quran", serif;
   white-space: nowrap;
 }
 
 .invitation-preamble {
+  position: relative;
   max-width: 55cqw;
-  margin: .45cqw auto 0;
+  margin: .9cqw auto 0;
+  padding-top: 2cqw;
   font-size: 3.55cqw;
   line-height: 1.27;
+}
+
+.invitation-preamble::before {
+  position: absolute;
+  top: 0;
+  left: 31%;
+  right: 31%;
+  border-top: 1px solid var(--fine-gold);
+  content: "";
 }
 
 .event-label {
@@ -227,7 +275,7 @@ p, h1, h2, address { margin: 0; }
 
 .event-stage {
   position: absolute;
-  inset: 57.4% 12.5% auto;
+  inset: 58.3% 12.5% auto;
   background: radial-gradient(ellipse at center, #fffbf6 20%, #fffbf6e8 72%, #fffbf600);
 }
 
@@ -246,13 +294,6 @@ p, h1, h2, address { margin: 0; }
   margin: 0 2cqw .23em;
   background: var(--fine-gold);
   content: "";
-}
-
-.event-host {
-  margin: -.05cqw 0 .7cqw;
-  color: #845d2c;
-  font-size: 2.9cqw;
-  font-style: italic;
 }
 
 .event-date {

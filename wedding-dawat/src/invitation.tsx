@@ -27,7 +27,6 @@ function EventDetails({ event }: { event: WeddingEvent }) {
   return (
     <article className="event-details" aria-label={`${event.title} details`}>
       <h2>{event.title}</h2>
-      <p className="event-host">{event.host}</p>
       <p className="event-date"><time dateTime={event.date}>{event.weekday}, {event.day} March 2027</time><span> · Dinner</span></p>
       <p className="event-venue">{event.venue}</p>
       <address>{event.address}</address>
@@ -94,13 +93,13 @@ export default function Invitation({ invitation }: { invitation: InvitationKind 
   const curtainStyle = { "--curtain-open": curtain } as CSSProperties;
   const activeEvent = finished ? selected : both && time >= 17.6 ? 1 : 0;
   const eventRevealTime = activeEvent === 1 ? 17.6 : 11.6;
-  const monogram = seconds === null ? 0 : ease((time - 2.2) / 0.9) * (1 - ease((time - 4.1) / 0.9));
+  const namesOpacity = seconds === null ? 0 : ease((time - 2.2) / 0.9) * (1 - ease((time - 4.1) / 0.9));
 
   return (
     <main className="invitation-player" aria-label={`${label} invitation for Ammar and Khaula`}>
       <div className="invitation-screen" style={curtainStyle}>
         <div className="palace" aria-hidden="true" />
-        <div className="monogram" aria-hidden="true" style={{ opacity: monogram }}>A<span>&amp;</span>K</div>
+        <div className="opening-names" aria-hidden="true" style={{ opacity: namesOpacity }}>Ammar <span>&amp;</span> Khaula</div>
         {seconds !== null && (
           <>
             <header className="invitation-title">
@@ -140,8 +139,11 @@ export default function Invitation({ invitation }: { invitation: InvitationKind 
         )}
         {seconds === null && (
           <div className="player-cover">
-            <span aria-hidden="true" className="cover-monogram">A<span>&amp;</span>K</span>
-            <button type="button" onClick={playFromStart}>Open invitation</button>
+            <p className="cover-names">Ammar <span>&amp;</span> Khaula</p>
+            <button className="invitation-seal" type="button" onClick={playFromStart}>
+              <span className="seal-mark" aria-hidden="true">✦</span>
+              <span>Open invitation</span>
+            </button>
           </div>
         )}
       </div>
