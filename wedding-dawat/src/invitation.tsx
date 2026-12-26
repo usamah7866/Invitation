@@ -9,8 +9,7 @@ import { invitedEvents } from "./march-events";
 export type InvitationKind = "barat" | "walima" | "both";
 
 const t = {
-  invitation: "Together with our families",
-  nikkah: "You and your family are warmly invited to celebrate with us.",
+  welcome: "We would be honoured to have you join us.",
   scroll: "Scroll to explore",
 };
 
@@ -82,10 +81,16 @@ export default function Home({ invitation }: { invitation: InvitationKind }) {
       <section className="hero" aria-label="Ammar and Khaula’s wedding invitation" aria-hidden={!opened || introPlaying}>
         <div className="hero-shade" />
         <div className="hero-content">
-          <p className="eyebrow">{t.invitation}</p>
+          <p className="eyebrow">{invitation === "both" ? "Wedding invitation" : `${eventTitle} invitation`}</p>
           <h1><span>Ammar Khan</span><em>&amp;</em><span>Khaula Habib</span></h1>
-          <p className="hero-sub">{t.nikkah}</p>
-          <div className="hero-date">{titles.join(" · ")}</div>
+          <p className="hero-sub">{t.welcome}</p>
+          <div className="hero-date">
+            {events.map(({ title, date, day }) => (
+              <time key={date} dateTime={date}>
+                {invitation === "both" && <span>{title} · </span>}{day} March 2027
+              </time>
+            ))}
+          </div>
         </div>
         <div className="scroll-cue"><span />{t.scroll}</div>
       </section>
@@ -94,7 +99,7 @@ export default function Home({ invitation }: { invitation: InvitationKind }) {
         <div className="reveal chapter-card">
           <p className="eyebrow">A new chapter</p>
           <h2>{invitation === "both" ? <>Two celebrations.<br />One beginning.</> : "Celebrate with us"}</h2>
-          <p>Please join us for our {eventTitle} as we celebrate with family and friends.</p>
+          <p>We look forward to celebrating our {eventTitle} with you.</p>
           <span className="chapter-flourish">❦</span>
         </div>
       </section>
@@ -116,7 +121,7 @@ export default function Home({ invitation }: { invitation: InvitationKind }) {
           <span className="arch-icon">⌒</span>
           <p className="eyebrow">{eventTitle}</p>
           <h2>{invitation === "both" ? "Save both dates" : "Save the date"}</h2>
-          <p className="event-intro">{invitation === "both" ? "We’d love to share both celebrations with you and your family." : "We’d love to share this celebration with you and your family."}</p>
+          <p className="event-intro">{invitation === "both" ? "Join us for dinner at both celebrations." : `Join us for dinner as we celebrate our ${eventTitle}.`}</p>
           <div className="parents-blessing">
             <p>With the loving blessings of our parents</p>
 
